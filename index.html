@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Crypto Wallet -</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+  --bg:#05070b;
+  --panel:#0b0f16;
+  --text:#fff;
+  --muted:#8e96a5;
+  --line:#202631;
+  --green:#20d68b;
+  --purple:#775cff;
+}
+
+body{
+  background:#000;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+button,a{font-family:inherit}
+button{border:0;cursor:pointer}
+
+.app{
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  margin:auto;
+  background:var(--bg);
+  position:relative;
+  overflow:hidden;
+  padding-bottom:90px;
+}
+
+.demo-banner{
+  margin:10px 15px;
+  padding:11px;
+  border:1px solid #765cff;
+  border-radius:10px;
+  background:#17132b;
+  color:#c8bcff;
+  text-align:center;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.topbar{
+  height:66px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 17px;
+}
+
+.wallet-pill{
+  background:#10151d;
+  border:1px solid #1c222c;
+  border-radius:24px;
+  padding:10px 14px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.top-actions{display:flex;gap:9px}
+
+.icon-btn{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#11161e;
+  border:1px solid #1e2530;
+  color:white;
+  font-size:17px;
+}
+
+.banner{
+  margin:3px 15px 20px;
+  min-height:70px;
+  border-radius:17px;
+  padding:14px 16px;
+  background:linear-gradient(135deg,#12251e,#10171a);
+  border:1px solid #20362e;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.banner-title{font-size:16px;font-weight:700}
+.banner-sub{font-size:12px;color:#8eaa9e;margin-top:4px}
+
+.banner-close{
+  width:27px;height:27px;
+  border-radius:50%;
+  background:#17221e;
+  color:white;
+}
+
+.balance-area{padding:0 17px 21px}
+.balance-label{color:var(--muted);font-size:14px;margin-bottom:6px}
+.balance{font-size:37px;font-weight:700;letter-spacing:-1.7px}
+
+.actions{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  padding:0 15px 27px;
+}
+
+.action{
+  text-decoration:none;
+  color:white;
+  background:#121821;
+  border:1px solid #1c2530;
+  min-height:73px;
+  border-radius:17px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  font-size:12px;
+}
+
+.section{padding:0 15px;margin-bottom:25px}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.section-title{font-size:18px;font-weight:700}
+.see-all{color:var(--muted);font-size:12px}
+
+.token-list{
+  background:#0c1118;
+  border:1px solid #1a2029;
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.token{
+  width:100%;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:transparent;
+  color:white;
+  text-align:left;
+  border-bottom:1px solid #1a2029;
+}
+
+.token:last-child{border-bottom:0}
+
+.token-left{display:flex;align-items:center;gap:12px}
+
+.coin-logo{
+  width:43px;height:43px;
+  border-radius:50%;
+  object-fit:contain;
+  background:white;
+  padding:5px;
+}
+
+.token-name{font-size:15px;font-weight:600}
+.token-symbol{color:var(--muted);font-size:12px;margin-top:4px}
+.token-right{text-align:right}
+.token-usd{font-size:15px;font-weight:600}
+.token-amount{color:var(--muted);font-size:12px;margin-top:4px}
+
+.perps{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.perp-card{
+  min-width:150px;
+  background:#0d1219;
+  border:1px solid #1c232d;
+  border-radius:17px;
+  padding:14px;
+}
+
+.perp-value{font-size:17px;margin-top:15px}
+.perp-change{color:var(--green);font-size:12px;margin-top:5px}
+
+.prediction,.earn-card{
+  background:#0d1219;
+  border:1px solid #1b222d;
+  border-radius:18px;
+  padding:15px;
+  margin-bottom:10px;
+}
+
+.prediction-row{display:flex;gap:8px;margin-top:13px}
+.prediction-option{
+  flex:1;
+  padding:10px;
+  border-radius:11px;
+  background:#151b24;
+  color:#dfe3e8;
+  font-size:12px;
+}
+
+.earn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.earn-card{min-height:110px;margin:0}
+.earn-title{font-size:14px;font-weight:600}
+.earn-sub{font-size:11px;color:var(--muted);margin-top:5px}
+
+.bottom-nav{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:0;
+  width:100%;
+  max-width:430px;
+  height:76px;
+  background:rgba(7,10,15,.96);
+  border-top:1px solid #1c222b;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  z-index:30;
+}
+
+.nav-item{
+  background:none;
+  color:#747c89;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+}
+
+.nav-item.active{color:white}
+.nav-item span{font-size:10px}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.68);
+  opacity:0;
+  pointer-events:none;
+  z-index:50;
+}
+
+.overlay.show{opacity:1;pointer-events:auto}
+
+.sheet{
+  position:fixed;
+  left:50%;
+  bottom:0;
+  transform:translate(-50%,100%);
+  width:100%;
+  max-width:430px;
+  max-height:92vh;
+  overflow:auto;
+  background:#090d13;
+  border-radius:27px 27px 0 0;
+  z-index:60;
+  transition:.3s ease;
+  padding-bottom:30px;
+}
+
+.sheet.show{transform:translate(-50%,0)}
+
+.handle{
+  width:42px;height:4px;
+  border-radius:5px;
+  background:#363d48;
+  margin:12px auto;
+}
+
+.sheet-header{
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+}
+
+.sheet-header-title{font-size:16px;font-weight:600}
+
+.sheet-close{
+  width:34px;height:34px;
+  border-radius:50%;
+  background:#161c25;
+  color:white;
+  font-size:18px;
+}
+
+.tx-summary{text-align:center;padding:16px 20px 22px}
+.tx-direction{font-size:14px;color:#c7ccd4}
+.tx-amount{font-size:31px;font-weight:700;margin-top:9px}
+.tx-token{color:#9ba3af;font-size:14px;margin-top:5px}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:13px;
+  padding:7px 11px;
+  border-radius:20px;
+  background:#10251d;
+  color:var(--green);
+  font-size:11px;
+}
+
+.detail-card{
+  margin:0 15px 11px;
+  background:#10161e;
+  border:1px solid #1d242e;
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.detail-row{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:13px 14px;
+  border-bottom:1px solid #1d242e;
+}
+
+.detail-row:last-child{border-bottom:0}
+.detail-label{color:#7f8896;font-size:12px}
+.detail-value{
+  color:#e6e9ed;
+  font-size:12px;
+  text-align:right;
+  word-break:break-word;
+  max-width:70%;
+}
+
+.history-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 0;
+  border-bottom:1px solid #1a2029;
+  color:white;
+  width:100%;
+  background:none;
+  text-align:left;
+}
+
+.history-left{display:flex;align-items:center;gap:10px}
+.history-icon{
+  width:34px;height:34px;
+  border-radius:50%;
+  background:#16251f;
+  color:var(--green);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.history-type{font-size:13px;font-weight:600}
+.history-address{color:var(--muted);font-size:10px;margin-top:3px}
+.history-amount{font-size:13px;font-weight:600;color:var(--green)}
+.history-usd{color:var(--muted);font-size:10px;margin-top:3px;text-align:right}
+
+.info-section{padding:0 15px;margin-bottom:18px}
+.info-title{font-size:16px;font-weight:700;margin-bottom:10px}
+
+.demo-info{
+  margin:0 15px 15px;
+  padding:13px;
+  border:1px dashed #765cff;
+  border-radius:13px;
+  background:#151225;
+}
+
+.demo-info .detail-row{padding:9px 0;border-color:#302a49}
+
+.demo-note{
+  color:#bdb2ef;
+  font-size:10px;
+  line-height:1.5;
+  margin-top:10px;
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:88px;
+  transform:translate(-50%,20px);
+  background:white;
+  color:#080b10;
+  padding:11px 16px;
+  border-radius:12px;
+  font-size:12px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  z-index:100;
+  white-space:nowrap;
+}
+
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div class="demo-banner">
+    
+  </div>
+
+  <div class="topbar">
+    <div class="wallet-pill">◈ Main Wallet </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" onclick="openHistory()">▤</button>
+      <button class="icon-btn" onclick="showToast('')"></button>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div>
+      <div class="banner-title">bStocks now live</div>
+      <div class="banner-sub">Trade stocks with 0% fees</div>
+    </div>
+    <button class="banner-close" onclick="this.parentElement.remove()">×</button>
+  </div>
+
+  <div class="balance-area">
+    <div class="balance-label">Total Balance </div>
+    <div class="balance">$150,000.00</div>
+  </div>
+
+  <div class="actions">
+    <a class="action" href="https://transfer-safepal-com-dapp.vercel.app/">➜<span>Send</span></a>
+    <a class="action" href="https://deposit-safepal-com-dapp.vercel.app/">↓<span>Deposit</span></a>
+    <a class="action" href="https://swap-rho-six.vercel.app/">⇄<span>Swap</span></a>
+    <button class="action" onclick="showToast('Demo only')">＋<span>Buy</span></button>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">Tokens</div>
+      <div class="see-all">See all</div>
+    </div>
+
+    <div class="token-list">
+
+      <button class="token" onclick="openCoin('USDT')">
+        <div class="token-left">
+          <img class="coin-logo"
+          src="https://cryptologos.cc/logos/tether-usdt-logo.svg?v=040"
+          alt="Tether logo">
+          <div>
+            <div class="token-name">Tether</div>
+            <div class="token-symbol">USDT</div>
+          </div>
+        </div>
+        <div class="token-right">
+          <div class="token-usd">$150,000.00</div>
+          <div class="token-amount">150,000.00 USDT</div>
+        </div>
+      </button>
+
+      <button class="token" onclick="openCoin('TRX')">
+        <div class="token-left">
+          <img class="coin-logo"
+          src="https://cryptologos.cc/logos/tron-trx-logo.svg?v=040"
+          alt="TRON logo">
+          <div>
+            <div class="token-name">TRON</div>
+            <div class="token-symbol">TRX</div>
+          </div>
+        </div>
+        <div class="token-right">
+          <div class="token-usd">$0.00</div>
+          <div class="token-amount">0.00 TRX</div>
+        </div>
+      </button>
+
+      <!-- POLYGON TOKEN -->
+      <button class="token" onclick="openCoin('POL')">
+        <div class="token-left">
+          <img class="coin-logo"
+          src="https://cryptologos.cc/logos/polygon-matic-logo.svg?v=040"
+          alt="Polygon logo">
+          <div>
+            <div class="token-name">Polygon</div>
+            <div class="token-symbol">POL</div>
+          </div>
+        </div>
+        <div class="token-right">
+          <div class="token-usd">$6.88</div>
+          <div class="token-amount">6.88 POL</div>
+        </div>
+      </button>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">Perps</div>
+      <div class="see-all">See all</div>
+    </div>
+
+    <div class="perps">
+      <div class="perp-card">
+        <div>₿ BTC</div>
+        <div class="perp-value">$111,532</div>
+        <div class="perp-change">+2.42%</div>
+      </div>
+
+      <div class="perp-card">
+        <div>◆ ETH</div>
+        <div class="perp-value">$4,321</div>
+        <div class="perp-change">+1.83%</div>
+      </div>
+
+      <div class="perp-card">
+        <div>HNT</div>
+        <div class="perp-value">$3.94</div>
+        <div class="perp-change">+4.21%</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">Predictions</div>
+    </div>
+
+    <div class="prediction">
+      <div>Will BTC be above $115K this week?</div>
+      <div class="prediction-row">
+        <div class="prediction-option">Yes</div>
+        <div class="prediction-option">No</div>
+      </div>
+    </div>
+
+    <div class="prediction">
+      <div>Will ETH break $4.5K?</div>
+      <div class="prediction-row">
+        <div class="prediction-option">Yes</div>
+        <div class="prediction-option">No</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">Earn</div>
+    </div>
+
+    <div class="earn-grid">
+      <div class="earn-card">
+        <div class="earn-title">Earn Crypto</div>
+        <div class="earn-sub">Put your assets to work.</div>
+      </div>
+
+      <div class="earn-card">
+        <div class="earn-title">Staking</div>
+        <div class="earn-sub">Grow your crypto balance.</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="showToast('Home')">⌂<span>Home</span></button>
+  <button class="nav-item" onclick="showToast('Markets')"><span></span></button>
+  <button class="nav-item" onclick="openHistory()">▤<span>Activity</span></button>
+  <button class="nav-item" onclick="showToast('Discover')"><span></span></button>
+  <button class="nav-item" onclick="showToast('Search')"><span></span></button>
+</nav>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- COIN DETAILS -->
+<div class="sheet" id="coinSheet">
+  <div class="handle"></div>
+
+  <div class="sheet-header">
+    <button class="sheet-close" onclick="closeAll()">←</button>
+    <div class="sheet-header-title" id="coinHeader">USDT</div>
+    <button class="sheet-close" onclick="closeAll()">×</button>
+  </div>
+
+  <div class="tx-summary">
+    <div id="coinFullName">Tether</div>
+    <div class="tx-amount" id="coinBalance">$150,000.00</div>
+    <div id="coinSymbol">150,000.00 USDT</div>
+  </div>
+
+  <div class="info-section">
+    <div class="info-title">Recent History</div>
+    <div id="coinHistory"></div>
+  </div>
+
+  <div class="info-section">
+    <div class="info-title">Transaction Information</div>
+    <div class="detail-card">
+      <div class="detail-row">
+        <div class="detail-label">Network</div>
+        <div class="detail-value" id="coinNetwork">TRON (TRC20)</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Asset</div>
+        <div class="detail-value" id="coinAsset">USDT</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div class="sheet" id="historySheet">
+  <div class="handle"></div>
+
+  <div class="sheet-header">
+    <button class="sheet-close" onclick="closeAll()">←</button>
+    <div class="sheet-header-title">Transaction History</div>
+    <button class="sheet-close" onclick="closeAll()">×</button>
+  </div>
+
+  <div style="padding:0 15px 20px">
+    <div class="demo-banner">DEMO TRANSACTION RECORD</div>
+    <div class="info-title">November 16, 2026</div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<!-- TRANSACTION DETAILS -->
+<div class="sheet" id="txSheet">
+  <div class="handle"></div>
+
+  <div class="sheet-header">
+    <button class="sheet-close" onclick="closeAll()">←</button>
+    <div class="sheet-header-title">Transaction Details</div>
+    <button class="sheet-close" onclick="closeAll()">×</button>
+  </div>
+
+  <div class="tx-summary">
+    <div class="tx-direction">Received Transaction</div>
+    <div class="tx-amount">≈ $150,000.00</div>
+    <div class="tx-token">+150,000.00 USDT</div>
+    <div class="status">DEMO RECORD</div>
+  </div>
+
+  <div class="detail-card">
+
+    <div class="detail-row">
+      <div class="detail-label">Date</div>
+      <div class="detail-value">November 16, 2026</div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">Status</div>
+      <div class="detail-value">Demo record · Not blockchain verified</div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">From Address</div>
+      <div class="detail-value">
+        TQXenb2okymbidCvsV35Svoxew5GfJG616
+      </div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">To Address</div>
+      <div class="detail-value">
+        TGHu7dIFMjbCYBEP5yKfhUPhbmZUCrWEbv
+      </div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">Asset</div>
+      <div class="detail-value">USDT</div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">Network</div>
+      <div class="detail-value">TRON (TRC20) · Tron Mainnet</div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">Transaction Hash</div>
+      <div class="detail-value">
+        6b392f3146a9ac73d78da0018d980386200329f3b35b93b1f70b37e1e05f3797
+      </div>
+    </div>
+
+  </div>
+
+  <div class="demo-info">
+    <div class="info-title">Demo Information</div>
+
+    <div class="detail-row">
+      <div class="detail-label">Asset</div>
+      <div class="detail-value">USDT</div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">Network</div>
+      <div class="detail-value">TRON Mainnet</div>
+    </div>
+
+    <div class="demo-note">
+      This is a demonstration record. It does not establish a real
+      blockchain transfer or require a deployment fee to release funds.
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const demoTransaction = {
+  type:"Received",
+  amount:"+150,000.00 USDT",
+  usd:"≈ $150,000.00",
+  address:"TQXenb2okymbidCvsV35Svoxew5GfJG616",
+  date:"November 16, 2026",
+  network:"TRON (TRC20)"
+};
+
+const coins = {
+  USDT:{
+    name:"Tether",
+    symbol:"USDT",
+    balance:"$150,000.00",
+    token:"150,000.00 USDT",
+    network:"TRON (TRC20)"
+  },
+
+  TRX:{
+    name:"TRON",
+    symbol:"TRX",
+    balance:"$0.00",
+    token:"0.00 TRX",
+    network:"TRON Mainnet"
+  },
+
+  POL:{
+    name:"Polygon",
+    symbol:"POL",
+    balance:"$6.88",
+    token:"6.88 POL",
+    network:"Polygon PoS"
+  }
+};
+
+function openCoin(symbol){
+  const coin=coins[symbol];
+
+  if(!coin)return;
+
+  document.getElementById("coinHeader").textContent=symbol;
+  document.getElementById("coinFullName").textContent=coin.name;
+  document.getElementById("coinBalance").textContent=coin.balance;
+  document.getElementById("coinSymbol").textContent=coin.token;
+  document.getElementById("coinNetwork").textContent=coin.network;
+  document.getElementById("coinAsset").textContent=coin.symbol;
+
+  const history=document.getElementById("coinHistory");
+
+  if(symbol==="USDT"){
+    history.innerHTML=`
+      <button class="history-item" onclick="openTransaction()">
+        <div class="history-left">
+          <div class="history-icon">↓</div>
+          <div>
+            <div class="history-type">Received</div>
+            <div class="history-address">Demo transaction</div>
+          </div>
+        </div>
+        <div>
+          <div class="history-amount">+150,000.00 USDT</div>
+          <div class="history-usd">≈ $150,000.00</div>
+        </div>
+      </button>
+    `;
+  }else{
+    history.innerHTML="<div style='color:#8e96a5;padding:12px'>No demo transactions.</div>";
+  }
+
+  showSheet("coinSheet");
+}
+
+function openHistory(){
+  document.getElementById("historyList").innerHTML=`
+    <button class="history-item" onclick="openTransaction()">
+      <div class="history-left">
+        <div class="history-icon">↓</div>
+        <div>
+          <div class="history-type">Received</div>
+          <div class="history-address">USDT · TRC20 · Demo</div>
+        </div>
+      </div>
+      <div>
+        <div class="history-amount">+150,000.00 USDT</div>
+        <div class="history-usd">≈ $150,000.00</div>
+      </div>
+    </button>
+  `;
+
+  showSheet("historySheet");
+}
+
+function openTransaction(){
+  showSheet("txSheet");
+}
+
+function showSheet(id){
+  document.getElementById("overlay").classList.add("show");
+
+  document.querySelectorAll(".sheet").forEach(sheet=>{
+    sheet.classList.remove("show");
+  });
+
+  document.getElementById(id).classList.add("show");
+}
+
+function closeAll(){
+  document.getElementById("overlay").classList.remove("show");
+
+  document.querySelectorAll(".sheet").forEach(sheet=>{
+    sheet.classList.remove("show");
+  });
+}
+
+function showToast(message){
+  const toast=document.getElementById("toast");
+
+  toast.textContent=message;
+  toast.classList.add("show");
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer=setTimeout(()=>{
+    toast.classList.remove("show");
+  },1800);
+}
+</script>
+
+</body>
+</html>
